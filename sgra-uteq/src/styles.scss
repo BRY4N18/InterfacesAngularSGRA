@@ -1,0 +1,335 @@
+/* SGRA - Sistema de Gestión de Refuerzo Académico UTEQ */
+
+// Variables UTEQ - Paleta Institucional
+$primary-color: #006633;        // Verde institucional UTEQ
+$primary-dark: #004d26;         // Verde oscuro
+$primary-light: #008040;        // Verde claro
+$secondary-color: #C9A227;      // Dorado institucional
+$secondary-light: #E6C858;      // Dorado claro
+$accent-color: #d32f2f;         // Rojo para alertas
+$warning-color: #f9a825;        // Amarillo advertencia
+$info-color: #0288d1;           // Azul información
+$success-color: #2e7d32;        // Verde éxito
+$background-light: #f8f9fa;
+$background-card: #ffffff;
+$text-dark: #212529;
+$text-light: #6c757d;
+$border-color: #dee2e6;
+
+// Reset y estilos globales
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Roboto', sans-serif;
+  background-color: $background-light;
+  color: $text-dark;
+}
+
+// Estilos para campos obligatorios (RU05)
+.required-field::after {
+  content: ' *';
+  color: $accent-color;
+  font-weight: bold;
+}
+
+// Estilos de notificaciones/feedback (RU03)
+.snackbar-success {
+  --mdc-snackbar-container-color: #{$success-color};
+  --mdc-snackbar-supporting-text-color: white;
+}
+
+.snackbar-error {
+  --mdc-snackbar-container-color: #{$accent-color};
+  --mdc-snackbar-supporting-text-color: white;
+}
+
+.snackbar-warning {
+  --mdc-snackbar-container-color: #{$warning-color};
+  --mdc-snackbar-supporting-text-color: white;
+}
+
+.snackbar-info {
+  --mdc-snackbar-container-color: #{$info-color};
+  --mdc-snackbar-supporting-text-color: white;
+}
+
+// Estilos de badges de estado
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+
+  &.badge-pendiente {
+    background-color: #f39c12;
+    color: white;
+  }
+
+  &.badge-aceptada {
+    background-color: #27ae60;
+    color: white;
+  }
+
+  &.badge-rechazada {
+    background-color: #e74c3c;
+    color: white;
+  }
+
+  &.badge-cancelada {
+    background-color: #95a5a6;
+    color: white;
+  }
+
+  &.badge-realizada {
+    background-color: #3498db;
+    color: white;
+  }
+
+  &.badge-reprogramada {
+    background-color: #9b59b6;
+    color: white;
+  }
+
+  &.badge-espera-espacio {
+    background-color: #e67e22;
+    color: white;
+  }
+}
+
+// Card personalizada
+.sgra-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 16px;
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Contenedor de página
+.page-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// Títulos de sección
+.section-title {
+  font-size: 24px;
+  font-weight: 500;
+  color: $primary-color;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid $secondary-color;
+}
+
+// Tabla personalizada
+.sgra-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    background-color: $primary-color;
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 500;
+  }
+
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid $border-color;
+  }
+
+  tr:hover {
+    background-color: rgba($primary-color, 0.05);
+  }
+}
+
+// Estilos de formulario
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.form-field {
+  flex: 1;
+}
+
+.full-width {
+  width: 100%;
+}
+
+// Botones
+.btn-primary {
+  background-color: $primary-color !important;
+  color: white !important;
+}
+
+.btn-secondary {
+  background-color: $secondary-color !important;
+  color: white !important;
+}
+
+.btn-accent {
+  background-color: $accent-color !important;
+  color: white !important;
+}
+
+// Animaciones
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+// Calendario de disponibilidad
+.availability-grid {
+  display: grid;
+  grid-template-columns: auto repeat(6, 1fr);
+  gap: 2px;
+  background-color: $border-color;
+  border-radius: 8px;
+  overflow: hidden;
+
+  .header-cell {
+    background-color: $primary-color;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .time-cell {
+    background-color: #ecf0f1;
+    padding: 8px;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .slot-cell {
+    background-color: white;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: rgba($secondary-color, 0.2);
+    }
+
+    &.available {
+      background-color: rgba($secondary-color, 0.3);
+    }
+
+    &.occupied {
+      background-color: rgba($accent-color, 0.3);
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Estadísticas rápidas
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  .stat-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: $primary-color;
+  }
+
+  .stat-label {
+    color: $text-light;
+    font-size: 14px;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .page-container {
+    padding: 16px;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+}
+
+// Action buttons row
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+// Dialog styles
+.dialog-content {
+  min-width: 400px;
+  
+  @media (max-width: 600px) {
+    min-width: auto;
+  }
+}
+
+// File upload
+.file-upload-area {
+  border: 2px dashed $border-color;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: $primary-color;
+    background-color: rgba($primary-color, 0.05);
+  }
+
+  &.dragover {
+    border-color: $secondary-color;
+    background-color: rgba($secondary-color, 0.1);
+  }
+}
